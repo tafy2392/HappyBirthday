@@ -99,14 +99,100 @@
             position: relative;
         }
 
+        .photo-showcase-status {
+            width: min(760px, calc(100% - 3rem));
+            margin: 0 auto 1.5rem;
+            text-align: center;
+        }
+
+        .photo-showcase-status[hidden] {
+            display: none;
+        }
+
+        .photo-counter {
+            display: block;
+            margin-bottom: 0.65rem;
+            color: #a34f88;
+            font-weight: 700;
+        }
+
+        .photo-progress {
+            height: 8px;
+            overflow: hidden;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.75);
+            box-shadow: inset 0 1px 3px rgba(74, 44, 80, 0.14);
+        }
+
+        .photo-progress-fill {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, #ff69b4, #ffd166, #a78bfa);
+            transition: width 0.6s ease;
+        }
+
+        .memory-container.photo-showcase:not(.photo-combined) {
+            display: block;
+            min-height: 430px;
+        }
+
+        .photo-showcase:not(.photo-combined) .memory-card {
+            display: none;
+        }
+
+        .photo-showcase:not(.photo-combined) .memory-card.photo-current {
+            display: block;
+            width: min(440px, 100%);
+            margin: 0 auto;
+            animation: photoPresent 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .memory-container.photo-combined {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        }
+
+        .photo-combined .memory-card {
+            display: block;
+            animation: photoCombine 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        .photo-combined .memory-card:nth-child(2) {
+            animation-delay: 0.12s;
+        }
+
+        .photo-combined .memory-card:nth-child(3) {
+            animation-delay: 0.24s;
+        }
+
+        @keyframes photoPresent {
+            from { opacity: 0; transform: translateY(28px) scale(0.94); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes photoCombine {
+            from { opacity: 0; transform: translateY(20px) scale(0.92); }
+            to { opacity: 1; }
+        }
+
         .memory-card {
             background: rgba(255, 255, 255, 0.9);
             border-radius: 20px;
             padding: 1.5rem;
             box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+        }
+
+        .memory-card:nth-child(odd) {
+            transform: rotate(-0.7deg);
+        }
+
+        .memory-card:nth-child(even) {
+            transform: rotate(0.7deg);
         }
 
         .memory-card:hover {
@@ -130,17 +216,41 @@
             transform: translateX(100%);
         }
 
+        .memory-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(255, 215, 235, 0.35) 45%, transparent 75%);
+        }
+
+        .memory-card.photo-flash::after {
+            animation: photoFlash 1s ease-out both;
+        }
+
         .memory-img {
             width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 15px;
+            height: auto;
+            aspect-ratio: 3 / 4;
+            object-fit: contain;
+            border-radius: 16px;
             margin-bottom: 1rem;
-            transition: transform 0.5s ease;
+            background: rgba(255, 255, 255, 0.75);
+            box-shadow: 0 8px 20px rgba(74, 44, 80, 0.16);
+            transition: transform 0.5s ease, filter 0.5s ease;
         }
 
         .memory-card:hover .memory-img {
             transform: scale(1.05);
+            filter: saturate(1.12);
+        }
+
+        @keyframes photoFlash {
+            0% { opacity: 0.9; transform: scale(0.85); }
+            35% { opacity: 0.55; }
+            100% { opacity: 0; transform: scale(1.3); }
         }
 
         .memory-date {
@@ -252,7 +362,22 @@
         @media (max-width: 768px) {
             .welcome h1 { font-size: 3rem; }
             .memory-container { grid-template-columns: 1fr; }
+            .memory-container.photo-showcase:not(.photo-combined) { min-height: 390px; }
+            .memory-card:nth-child(odd),
+            .memory-card:nth-child(even) { transform: none; }
             .final-message h2 { font-size: 2.5rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .memory-card.photo-flash::after {
+                animation: none;
+                opacity: 0;
+            }
+
+            .photo-showcase .memory-card,
+            .photo-combined .memory-card {
+                animation: none !important;
+            }
         }
 
         /* Music Toggle Button */
@@ -363,10 +488,17 @@
 
     <section class="welcome">
         <!-- CUSTOMIZE: Change the title -->
-        <h1>Our Special Moments</h1>
+        <h1>Your Special Moments</h1>
         <!-- CUSTOMIZE: Change the description -->
         <p>Some moments are just meant to be treasured. Here's to all the laughs, talks, and unforgettable times we've shared...</p>
     </section>
+
+        <div class="photo-showcase-status" hidden aria-live="polite">
+            <span class="photo-counter"></span>
+            <div class="photo-progress" role="progressbar" aria-label="Special moments" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+                <div class="photo-progress-fill"></div>
+            </div>
+        </div>
 
     <div class="memory-container">
         <!-- CUSTOMIZE: Add your photos and captions -->
@@ -444,6 +576,17 @@
             });
         }
 
+        const photoObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('photo-flash');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.memory-card').forEach(card => photoObserver.observe(card));
+
         // Confetti Animation
         const canvas = document.getElementById('confetti-canvas');
         const ctx = canvas.getContext('2d');
@@ -518,16 +661,46 @@
         }
 
         if (new URLSearchParams(window.location.search).get('autoplay') === '1') {
-            const sections = [
-                ...document.querySelectorAll('.memory-card'),
-                document.querySelector('.final-message')
-            ];
-            sections.forEach((section, index) => {
-                window.setTimeout(() => {
-                    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }, 1500 + index * 3500);
+            const memoryContainer = document.querySelector('.memory-container');
+            const memoryCards = [...memoryContainer.querySelectorAll('.memory-card')];
+            const showcaseStatus = document.querySelector('.photo-showcase-status');
+            const photoCounter = document.querySelector('.photo-counter');
+            const photoProgress = document.querySelector('.photo-progress');
+            const photoProgressFill = document.querySelector('.photo-progress-fill');
+            const finalMessage = document.querySelector('.final-message');
+            const startDelay = 1200;
+            const photoDuration = 3500;
+
+            memoryContainer.classList.add('photo-showcase');
+            showcaseStatus.hidden = false;
+            photoProgress.setAttribute('aria-valuemax', String(memoryCards.length));
+
+            function presentPhoto(index) {
+                memoryCards.forEach((card, cardIndex) => {
+                    card.classList.toggle('photo-current', cardIndex === index);
+                });
+                photoCounter.textContent = `Moment ${index + 1} of ${memoryCards.length}`;
+                photoProgress.setAttribute('aria-valuenow', String(index + 1));
+                photoProgressFill.style.width = `${((index + 1) / memoryCards.length) * 100}%`;
+                memoryCards[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            memoryCards.forEach((card, index) => {
+                window.setTimeout(() => presentPhoto(index), startDelay + index * photoDuration);
             });
-            window.setTimeout(() => celebrate(), 1500 + sections.length * 3500);
+
+            window.setTimeout(() => {
+                memoryContainer.classList.add('photo-combined');
+                photoCounter.textContent = 'All your special moments together 💖';
+                photoProgress.setAttribute('aria-valuenow', String(memoryCards.length));
+                photoProgressFill.style.width = '100%';
+                memoryContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                window.setTimeout(() => {
+                    finalMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 3500);
+                window.setTimeout(() => celebrate(), 5000);
+            }, startDelay + memoryCards.length * photoDuration);
         }
 
         // Share function - CUSTOMIZE: Update the share message
