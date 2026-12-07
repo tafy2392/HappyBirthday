@@ -1,5 +1,8 @@
 // Music control
-const bgMusic = document.getElementById('bgMusic');
+const sharedMusic = window.parent !== window
+    ? window.parent.document.getElementById('bgMusic')
+    : null;
+const bgMusic = sharedMusic || document.getElementById('bgMusic');
 const musicToggle = document.getElementById('musicToggle');
 const musicIcon = musicToggle.querySelector('.music-icon');
 

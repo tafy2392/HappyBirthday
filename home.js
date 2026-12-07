@@ -22,7 +22,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // ===== DOM ELEMENTS =====
     const cursor = document.querySelector('.cursor');
-    const bgMusic = document.getElementById('bgMusic');
+    const sharedMusic = window.parent !== window
+        ? window.parent.document.getElementById('bgMusic')
+        : null;
+    const bgMusic = sharedMusic || document.getElementById('bgMusic');
     const musicToggle = document.getElementById('musicToggle');
     const musicIcon = musicToggle ? musicToggle.querySelector('.music-icon') : null;
 

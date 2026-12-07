@@ -78,7 +78,8 @@ Before you start customizing, collect the following:
 
 ```
 template/
-├── index.html          # Homepage with countdown
+├── index.html          # Experience shell with persistent background music
+├── home.html           # Homepage greeting
 ├── wishes.html         # "Reasons I Love You" page
 ├── memories.html       # Photo gallery
 ├── timeline.html       # Relationship timeline
@@ -104,7 +105,7 @@ The homepage greeting is ready immediately. One click starts the music and autom
 
 ### Step 4: Update Names and Messages
 
-#### In `index.html`:
+#### In `home.html`:
 ```html
 <!-- Change the name -->
 <h1>Happy Birthday [THEIR NAME]</h1>

@@ -3,50 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- CUSTOMIZE: Change the title -->
     <title>Happy Birthday</title>
-    <!-- CUSTOMIZE: Change favicon to your own icon -->
     <link rel="icon" type="image/png" href="favicon.png">
-    <!-- Preload Images - CUSTOMIZE: Update with your image names -->
-    <link rel="preload" as="image" href="photo-1.jpg">
-    <link rel="preload" as="image" href="photo-2.jpg">
-    <link rel="preload" as="image" href="photo-3.jpg">
-    <link rel="preload" as="image" href="gif1.gif">
-    <link rel="preload" as="image" href="gif2.gif">
-    <!-- Preload Audio -->
-    <link rel="preload" as="audio" href="hbd.mp3">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <link rel="stylesheet" href="home.css">
+    <style>
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        audio {
+            display: none;
+        }
+
+        iframe {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
 </head>
 <body>
-    <!-- Loading Screen -->
-    <div id="loading-screen" class="loading-screen">
-        <div class="loading-heart">💖</div>
-        <div class="loading-text">Loading magic...</div>
-    </div>
-
-    <audio id="bgMusic" loop>
+    <audio id="bgMusic" loop preload="auto">
         <source src="hbd.mp3" type="audio/mpeg">
     </audio>
-    <div class="music-toggle" id="musicToggle" title="Toggle Music">
-        <span class="music-icon">🎵</span>
-    </div>
-    <div class="cursor"></div>
-    <div class="container">
-        <div id="birthday-content" class="birthday-content">
-            <!-- CUSTOMIZE: Change the age -->
-            <div class="level-up-badge">Level 22 Unlocked! 🎮</div>
-            <!-- CUSTOMIZE: Change the name -->
-            <h1>Happy Birthday Munashe💗</h1>
-            <!-- CUSTOMIZE: Change nickname or remove this line -->
-            <p class="nickname-text">To my favorite Mumu 💕</p>
-            <div class="greeting"></div>
-            <!-- CUSTOMIZE: Change your name -->
-            <p class="from-text"> From Tafy 💖</p>
-            <button class="cta-button">Click to Enter 💕</button>
-        </div>
-    </div>
-
-    <script src="home.js"></script>
+    <iframe src="home.html" title="Happy Birthday experience"></iframe>
 </body>
 </html>
