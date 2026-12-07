@@ -7,7 +7,7 @@ Create a beautiful, personalized birthday website for your loved one! This templ
 
 ## Features
 
-- Countdown timer to the birthday
+- One-click birthday experience that automatically plays through the greeting, wishes, timeline, and memories
 - Animated homepage with custom greetings
 - "Reasons I Love You" interactive page
 - Photo memories gallery
@@ -42,7 +42,7 @@ Before you start customizing, collect the following:
 |------|-------------|---------|
 | **Their Name** | The birthday person's name | "Sarah", "John" |
 | **Their Age** | The age they're turning | 22, 25, 30 |
-| **Birthday Date** | Their birthday (for countdown) | "January 25, 2025" |
+| **Timeline Dates** | Dates to include in the birthday story | "January 25, 2025" |
 | **Your Name** | Your name (the creator) | "Alex" |
 
 ### Photos Needed
@@ -98,14 +98,9 @@ template/
 
 ## Customization Guide
 
-### Step 3: Update the Birthday Date
+### Step 3: Start the Birthday Experience
 
-Open `home.js` and find the countdown configuration:
-
-```javascript
-// Change this to their birthday
-const birthdayDate = new Date('January 25, 2025 00:00:00');
-```
+The homepage greeting is ready immediately. One click starts the music and automatically plays through the wishes, timeline, and memories.
 
 ### Step 4: Update Names and Messages
 
@@ -234,10 +229,6 @@ Modern browsers block autoplay. The music toggle button lets users enable it man
 - Check file names match exactly (case-sensitive)
 - Ensure images are in the correct folder
 - Use lowercase extensions (.jpg, not .JPG)
-
-### Countdown Shows Wrong Time?
-- Make sure the date format is correct: `'Month Day, Year HH:MM:SS'`
-- Check your timezone considerations
 
 ---
 

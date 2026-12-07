@@ -143,6 +143,29 @@ const reasonsContainer = document.getElementById('reasons-container');
 const shuffleButton = document.querySelector('.shuffle-button');
 const reasonCounter = document.querySelector('.reason-counter');
 let isTransitioning = false;
+const autoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
+let autoplayTimer;
+
+function goToTimeline() {
+    gsap.to('body', {
+        opacity: 0,
+        duration: 1,
+        onComplete: () => {
+            window.location.href = `timeline.html${autoplay ? '?autoplay=1' : ''}`;
+        }
+    });
+}
+
+function scheduleNextReason() {
+    window.clearTimeout(autoplayTimer);
+    autoplayTimer = window.setTimeout(() => {
+        if (currentReasonIndex < reasons.length) {
+            displayNewReason();
+        } else {
+            goToTimeline();
+        }
+    }, 3500);
+}
 
 // Create reason card with gif
 function createReasonCard(reason) {
@@ -177,34 +200,20 @@ function displayNewReason() {
 
     if (currentReasonIndex < reasons.length) {
         const card = createReasonCard(reasons[currentReasonIndex]);
-        reasonsContainer.appendChild(card);
+        if (autoplay) {
+            reasonsContainer.replaceChildren(card);
+        } else {
+            reasonsContainer.appendChild(card);
+        }
 
         // Update counter
         reasonCounter.textContent = `Reason ${currentReasonIndex + 1} of ${reasons.length}`;
 
         currentReasonIndex++;
 
-        // Check if we should transform the button
         if (currentReasonIndex === reasons.length) {
-            gsap.to(shuffleButton, {
-                scale: 1.1,
-                duration: 0.5,
-                ease: "elastic.out",
-                onComplete: () => {
-                    // CUSTOMIZE: Change button text
-                    shuffleButton.textContent = "Continue to Timeline 💫";
-                    shuffleButton.classList.add('story-mode');
-                    shuffleButton.addEventListener('click', () => {
-                        gsap.to('body', {
-                            opacity: 0,
-                            duration: 1,
-                            onComplete: () => {
-                                window.location.href = 'timeline.html';
-                            }
-                        });
-                    });
-                }
-            });
+            shuffleButton.textContent = "Continue to Timeline 💫";
+            shuffleButton.classList.add('story-mode');
         }
 
         // Create floating elements
@@ -212,14 +221,22 @@ function displayNewReason() {
 
         setTimeout(() => {
             isTransitioning = false;
+            if (autoplay) scheduleNextReason();
         }, 500);
     } else {
-        window.location.href = "timeline.html";
+        goToTimeline();
     }
 }
 
 // Initialize button click
 shuffleButton.addEventListener('click', () => {
+    if (isTransitioning) return;
+    window.clearTimeout(autoplayTimer);
+    if (currentReasonIndex >= reasons.length) {
+        goToTimeline();
+        return;
+    }
+
     gsap.to(shuffleButton, {
         scale: 0.9,
         duration: 0.1,
@@ -228,6 +245,8 @@ shuffleButton.addEventListener('click', () => {
     });
     displayNewReason();
 });
+
+if (autoplay) scheduleNextReason();
 
 // Floating elements function
 function createFloatingElement() {

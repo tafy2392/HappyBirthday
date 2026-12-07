@@ -403,7 +403,7 @@
         <p>You deserve all the happiness in the world. Keep being YOU! ✨</p>
         <!-- CUSTOMIZE: Change your name -->
         <p class="signature">- With happiness, Munya 💖</p>
-        <a href="#" class="goodbye-btn" onclick="celebrate()">Celebrate! 🎊</a>
+        <a href="#" class="goodbye-btn" onclick="celebrate(event)">Celebrate! 🎊</a>
         <button class="share-btn" onclick="shareWebsite()">Share This 💌</button>
     </section>
 
@@ -505,13 +505,26 @@
             }
         }
 
-        function celebrate() {
-            event.preventDefault();
+        function celebrate(event) {
+            if (event) event.preventDefault();
             createConfetti();
             animateConfetti();
 
             setTimeout(() => { createConfetti(); }, 500);
             setTimeout(() => { createConfetti(); }, 1000);
+        }
+
+        if (new URLSearchParams(window.location.search).get('autoplay') === '1') {
+            const sections = [
+                ...document.querySelectorAll('.memory-card'),
+                document.querySelector('.final-message')
+            ];
+            sections.forEach((section, index) => {
+                window.setTimeout(() => {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 1500 + index * 3500);
+            });
+            window.setTimeout(() => celebrate(), 1500 + sections.length * 3500);
         }
 
         // Share function - CUSTOMIZE: Update the share message
