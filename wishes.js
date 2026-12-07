@@ -145,9 +145,13 @@ let currentReasonIndex = 0;
 const reasonsContainer = document.getElementById('reasons-container');
 const shuffleButton = document.querySelector('.shuffle-button');
 const reasonCounter = document.querySelector('.reason-counter');
+const reasonProgress = document.querySelector('.reason-progress');
+const reasonProgressFill = document.querySelector('.reason-progress-fill');
 let isTransitioning = false;
 const autoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
 let autoplayTimer;
+
+reasonProgress.setAttribute('aria-valuemax', String(reasons.length));
 
 if (autoplay) shuffleButton.hidden = true;
 
@@ -179,20 +183,32 @@ function createReasonCard(reason) {
 
     const text = document.createElement('div');
     text.className = 'reason-text';
-    text.innerHTML = `${reason.emoji} ${reason.text}`;
 
-    const gifOverlay = document.createElement('div');
-    gifOverlay.className = 'gif-overlay';
-    gifOverlay.innerHTML = `<img src="${reason.gif}" alt="Celebration">`;
+    const emoji = document.createElement('span');
+    emoji.className = 'reason-emoji';
+    emoji.textContent = reason.emoji;
 
-    card.appendChild(text);
-    card.appendChild(gifOverlay);
+    const message = document.createElement('span');
+    message.textContent = reason.text;
+
+    const illustration = document.createElement('div');
+    illustration.className = 'reason-art';
+    const image = document.createElement('img');
+    image.src = reason.gif;
+    image.alt = '';
+    image.setAttribute('aria-hidden', 'true');
+
+    text.append(emoji, message);
+    illustration.appendChild(image);
+    card.append(text, illustration);
 
     gsap.from(card, {
         opacity: 0,
-        y: 50,
-        duration: 0.5,
-        ease: "back.out"
+        y: 60,
+        scale: 0.88,
+        rotation: Math.random() < 0.5 ? -2 : 2,
+        duration: 0.8,
+        ease: "back.out(1.6)"
     });
 
     return card;
@@ -205,14 +221,23 @@ function displayNewReason() {
 
     if (currentReasonIndex < reasons.length) {
         const card = createReasonCard(reasons[currentReasonIndex]);
-        if (autoplay) {
-            reasonsContainer.replaceChildren(card);
-        } else {
-            reasonsContainer.appendChild(card);
-        }
+        reasonsContainer.appendChild(card);
 
         // Update counter
-        reasonCounter.textContent = `Reason ${currentReasonIndex + 1} of ${reasons.length}`;
+        const displayedCount = currentReasonIndex + 1;
+        const progressPercent = (displayedCount / reasons.length) * 100;
+        reasonCounter.textContent = `Reason ${displayedCount} of ${reasons.length}`;
+        reasonProgress.setAttribute('aria-valuenow', String(displayedCount));
+        reasonProgressFill.style.width = `${progressPercent}%`;
+        gsap.fromTo(reasonCounter, { scale: 0.8, opacity: 0 }, {
+            scale: 1,
+            opacity: 1,
+            duration: 0.4,
+            ease: "back.out"
+        });
+        window.requestAnimationFrame(() => {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
 
         currentReasonIndex++;
 
@@ -221,8 +246,9 @@ function displayNewReason() {
             shuffleButton.classList.add('story-mode');
         }
 
-        // Create floating elements
-        createFloatingElement();
+        for (let i = 0; i < (autoplay ? 4 : 2); i++) {
+            createFloatingElement();
+        }
 
         setTimeout(() => {
             isTransitioning = false;
