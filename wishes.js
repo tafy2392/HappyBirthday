@@ -146,6 +146,8 @@ let isTransitioning = false;
 const autoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
 let autoplayTimer;
 
+if (autoplay) shuffleButton.hidden = true;
+
 function goToTimeline() {
     gsap.to('body', {
         opacity: 0,
@@ -228,23 +230,25 @@ function displayNewReason() {
     }
 }
 
-// Initialize button click
-shuffleButton.addEventListener('click', () => {
-    if (isTransitioning) return;
-    window.clearTimeout(autoplayTimer);
-    if (currentReasonIndex >= reasons.length) {
-        goToTimeline();
-        return;
-    }
+// Keep the button for visitors who open the wishes page directly.
+if (!autoplay) {
+    shuffleButton.addEventListener('click', () => {
+        if (isTransitioning) return;
+        window.clearTimeout(autoplayTimer);
+        if (currentReasonIndex >= reasons.length) {
+            goToTimeline();
+            return;
+        }
 
-    gsap.to(shuffleButton, {
-        scale: 0.9,
-        duration: 0.1,
-        yoyo: true,
-        repeat: 1
+        gsap.to(shuffleButton, {
+            scale: 0.9,
+            duration: 0.1,
+            yoyo: true,
+            repeat: 1
+        });
+        displayNewReason();
     });
-    displayNewReason();
-});
+}
 
 if (autoplay) scheduleNextReason();
 
