@@ -36,31 +36,105 @@ if (localStorage.getItem('musicPlaying') === 'true') {
 // - gif: Animation file to show (optional, use animation-1.gif or animation-2.gif)
 const reasons = [
     {
-        text: "Because you always know how to make me smile! 💖",
+        text: "Because you are one of those people who leave a beautiful mark on someone's life! 🌷",
         emoji: "✨",
-        gif: "gif1.gif"
+        gif: "gifs/flowers.gif"
     },
     {
-        text: "Because you're the best listener I know! 🌸",
-        emoji: "💫",
-        gif: "gif2.gif"
-    },
-    {
-        text: "Because your laugh is contagious! ✨",
-        emoji: "🌟",
-        gif: "gif1.gif"
-    },
-    {
-        text: "Because you make every moment special! 🎂",
+        text: "Because you deserve to feel appreciated today and every single day! 💐",
         emoji: "💖",
-        gif: "gif2.gif"
+        gif: "gifs/hearts.gif"
     },
     {
-        text: "Because you're simply amazing! Here's to another wonderful year! 🎉",
+        text: "Because meeting you is one of those memories I will always be thankful for! 🥹",
+        emoji: "🤍",
+        gif: "gifs/memories.gif"
+    },
+    {
+        text: "Because you have a special kind of energy that makes everything feel brighter! ☀️",
+        emoji: "🌟",
+        gif: "gifs/sunshine.gif"
+    },
+    {
+        text: "Because you deserve all the little things that make life beautiful! 🌸",
+        emoji: "🎀",
+        gif: "gifs/cute.gif"
+    },
+    {
+        text: "Because your happiness is something I will always wish for! 🦋",
+        emoji: "💫",
+        gif: "gifs/butterfly.gif"
+    },
+    {
+        text: "Because you have a way of turning simple moments into unforgettable memories! 💕",
+        emoji: "🌹",
+        gif: "gifs/memories.gif"
+    },
+    {
+        text: "Because the world needs more people with hearts as kind as yours! 🫶",
+        emoji: "💝",
+        gif: "gifs/teddy-bear.gif"
+    },
+    {
+        text: "Because you deserve a year filled with new adventures and beautiful surprises! 🎁",
+        emoji: "🎉",
+        gif: "gifs/celebration.gif"
+    },
+    {
+        text: "Because I hope this year brings you closer to every dream you have! 🌈",
+        emoji: "🌟",
+        gif: "gifs/dreams.gif"
+    },
+    {
+        text: "Because you are stronger and more amazing than you sometimes realise! 💪",
+        emoji: "🌻",
+        gif: "gifs/sunflower.gif"
+    },
+    {
+        text: "Because you deserve genuine people, peaceful days, and endless reasons to smile! 😊",
+        emoji: "🤍",
+        gif: "gifs/smile.gif"
+    },
+    {
+        text: "Because some people are unforgettable for all the right reasons, and you are one of them! 🥰",
+        emoji: "💫",
+        gif: "gifs/hearts.gif"
+    },
+    {
+        text: "Because I hope you never forget how much goodness you bring into this world! 🌍",
+        emoji: "🌸",
+        gif: "gifs/flowers.gif"
+    },
+    {
+        text: "Because every birthday is another chance for beautiful beginnings! 🎂",
         emoji: "🎊",
-        gif: "gif1.gif"
+        gif: "gifs/birthday.gif"
+    },
+    {
+        text: "Because you deserve to be celebrated in the biggest and sweetest way possible! 🎀",
+        emoji: "🎁",
+        gif: "gifs/gift.gif"
+    },
+    {
+        text: "Because I hope your heart feels as happy as your birthday deserves! 💗",
+        emoji: "🧸",
+        gif: "gifs/teddy-bear.gif"
+    },
+    {
+        text: "Because no matter where life takes us, I will always be cheering for your happiness! 🌷",
+        emoji: "🤍",
+        gif: "gifs/friendship.gif"
+    },
+    {
+        text: "Because you deserve a lifetime of beautiful moments, not just a beautiful birthday! ✨",
+        emoji: "🌠",
+        gif: "gifs/stars.gif"
+    },
+    {
+        text: "Because today gives me another reason to remind you how wonderful you are! Happy birthday! 🎂💖",
+        emoji: "🎉",
+        gif: "gifs/celebration.gif"
     }
-    // Add more reasons as needed!
 ];
 
 // State management
