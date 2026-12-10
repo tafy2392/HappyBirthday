@@ -221,7 +221,7 @@ function displayNewReason() {
 
     if (currentReasonIndex < reasons.length) {
         const card = createReasonCard(reasons[currentReasonIndex]);
-        reasonsContainer.appendChild(card);
+        reasonsContainer.replaceChildren(card);
 
         // Update counter
         const displayedCount = currentReasonIndex + 1;
