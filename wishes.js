@@ -150,6 +150,7 @@ const reasonProgressFill = document.querySelector('.reason-progress-fill');
 let isTransitioning = false;
 const autoplay = new URLSearchParams(window.location.search).get('autoplay') === '1';
 let autoplayTimer;
+const wishDisplayDuration = 5000;
 
 reasonProgress.setAttribute('aria-valuemax', String(reasons.length));
 
@@ -173,7 +174,7 @@ function scheduleNextReason() {
         } else {
             goToTimeline();
         }
-    }, 3500);
+    }, wishDisplayDuration);
 }
 
 // Create reason card with gif
